@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KaliMind v1.0.0</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo"><span class="logo-icon">KM</span>KaliMind</div>
+      <div class="sidebar-version">v1.0.0</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+        <span class="nav-icon">[-]</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a class="nav-item" data-tab="chat" onclick="switchTab('chat')">
+        <span class="nav-icon">[+]</span><span class="nav-label">AI Chat</span>
+      </a>
+      <a class="nav-item" data-tab="terminal" onclick="switchTab('terminal')">
+        <span class="nav-icon">[_]</span><span class="nav-label">Terminal</span>
+      </a>
+      <a class="nav-item" data-tab="files" onclick="switchTab('files')">
+        <span class="nav-icon">[*]</span><span class="nav-label">Files</span>
+      </a>
+      <a class="nav-item" data-tab="projects" onclick="switchTab('projects')">
+        <span class="nav-icon">[#]</span><span class="nav-label">Projects</span>
+      </a>
+      <a class="nav-item" data-tab="code" onclick="switchTab('code')">
+        <span class="nav-icon">&lt;/&gt;</span><span class="nav-label">Code Editor</span>
+      </a>
+      <a class="nav-item" data-tab="compiler" onclick="switchTab('compiler')">
+        <span class="nav-icon">[&Xi;]</span><span class="nav-label">Compiler</span>
+      </a>
+      <a class="nav-item" data-tab="network" onclick="switchTab('network')">
+        <span class="nav-icon">[~]</span><span class="nav-label">Network</span>
+      </a>
+      <a class="nav-item" data-tab="forensics" onclick="switchTab('forensics')">
+        <span class="nav-icon">[!]</span><span class="nav-label">Forensics</span>
+      </a>
+      <a class="nav-item" data-tab="reverse" onclick="switchTab('reverse')">
+        <span class="nav-icon">[@]</span><span class="nav-label">Reverse Eng</span>
+      </a>
+      <a class="nav-item" data-tab="malware" onclick="switchTab('malware')">
+        <span class="nav-icon">[!]</span><span class="nav-label">Malware</span>
+      </a>
+      <a class="nav-item" data-tab="plugins" onclick="switchTab('plugins')">
+        <span class="nav-icon">[&pi;]</span><span class="nav-label">Plugins</span>
+      </a>
+      <a class="nav-item" data-tab="extensions" onclick="switchTab('extensions')">
+        <span class="nav-icon">[+]</span><span class="nav-label">Extensions</span>
+      </a>
+      <a class="nav-item" data-tab="memory" onclick="switchTab('memory')">
+        <span class="nav-icon">[M]</span><span class="nav-label">Memory</span>
+      </a>
+      <a class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+        <span class="nav-icon">[S]</span><span class="nav-label">Settings</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="status-indicator" id="apiStatus"><span class="status-dot offline"></span>API STATUS</div>
+      <button class="btn btn-sm" onclick="switchTab('settings')">[S] Config</button>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <div id="tab-dashboard" class="tab-content active">
+      <div class="tab-header"><h2>Dashboard</h2><span id="dashboardTime" class="muted"></span></div>
+      <div class="dashboard-grid">
+        <div class="card"><div class="card-label">CPU LOAD</div><div class="card-value" id="cpuValue">0%</div><div class="progress-bar"><div class="progress-fill" id="cpuBar"></div></div></div>
+        <div class="card"><div class="card-label">MEMORY</div><div class="card-value" id="ramValue">0%</div><div class="progress-bar"><div class="progress-fill" id="ramBar"></div></div></div>
+        <div class="card"><div class="card-label">DISK</div><div class="card-value" id="diskValue">0%</div><div class="progress-bar"><div class="progress-fill" id="diskBar"></div></div></div>
+        <div class="card"><div class="card-label">PROCESSES</div><div class="card-value" id="procValue">0</div></div>
+        <div class="card"><div class="card-label">NET UP</div><div class="card-value" id="netUp">0 B</div></div>
+        <div class="card"><div class="card-label">NET DOWN</div><div class="card-value" id="netDown">0 B</div></div>
+        <div class="card"><div class="card-label">GPU</div><div class="card-value" id="gpuValue">N/A</div></div>
+        <div class="card"><div class="card-label">BATTERY</div><div class="card-value" id="battValue">N/A</div></div>
+      </div>
+      <div class="card"><h3>Recent Projects</h3><div id="recentProjects"><p class="muted">No recent projects</p></div></div>
+    </div>
+
+    <div id="tab-chat" class="tab-content">
+      <div class="tab-header"><h2>AI Chat</h2><div class="tab-actions"><span id="activeModel" class="muted" style="font-size:10px"></span><button class="btn btn-sm" onclick="newConversation()">[+] NEW</button></div></div>
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="message ai">
+            <div class="msg-content">KaliMind initialized. Awaiting commands.</div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <textarea id="chatInput" rows="2" placeholder="Enter command or question..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea>
+          <div class="chat-input-actions">
+            <span id="tokenDisplay" class="muted">0 tokens</span>
+            <button class="btn btn-primary" onclick="sendMessage()">EXECUTE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-terminal" class="tab-content">
+      <div class="tab-header"><h2>Terminal</h2><div class="tab-actions"><button class="btn btn-sm" onclick="newTerminal()">[+] NEW</button><button class="btn btn-sm" onclick="clearTerminal()">[X] CLEAR</button></div></div>
+      <div class="terminal-container">
+        <div class="terminal-tabs" id="terminalTabs"><span class="term-tab active" onclick="switchTermTab(0)">TERM#0</span></div>
+        <div class="terminal-output" id="terminalOutput">
+          <div class="term-line"><span class="term-prompt">root@kalimind:~#</span> system ready</div>
+        </div>
+        <div class="terminal-input-line">
+          <span class="term-prompt-sm">#</span>
+          <input type="text" id="terminalInput" placeholder="root@kalimind" autocomplete="off" onkeydown="if(event.key==='Enter')executeTerminalCommand()">
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-files" class="tab-content">
+      <div class="tab-header"><h2>File System</h2><div class="tab-actions"><button class="btn btn-sm" onclick="refreshFileList()">[R] REFRESH</button><button class="btn btn-sm" onclick="showNewFileDialog()">[+] FILE</button><button class="btn btn-sm" onclick="showNewDirDialog()">[+] DIR</button></div></div>
+      <div class="file-browser">
+        <div class="file-path-bar" id="currentPath">/</div>
+        <div class="file-list" id="fileList"><p class="muted">Loading...</p></div>
+      </div>
+    </div>
+
+    <div id="tab-projects" class="tab-content">
+      <div class="tab-header"><h2>Projects</h2><div class="tab-actions"><button class="btn btn-sm" onclick="showNewProjectDialog()">[+] NEW</button></div></div>
+      <div class="project-grid" id="projectList"><p class="muted">No projects</p></div>
+    </div>
+
+    <div id="tab-code" class="tab-content">
+      <div class="tab-header"><h2>Code Editor</h2><div class="tab-actions"><span id="editorFileInfo" class="muted"></span></div></div>
+      <div class="editor-container">
+        <div class="editor-sidebar" id="editorFiles"><p class="muted">Open a file</p></div>
+        <div class="editor-main">
+          <textarea id="codeEditor" spellcheck="false" placeholder="// select a file or start coding"></textarea>
+          <div class="editor-actions">
+            <button class="btn btn-sm" onclick="saveFile()">[S] SAVE</button>
+            <button class="btn btn-sm" onclick="compileCurrentFile()">[C] COMPILE</button>
+            <button class="btn btn-sm" onclick="runCurrentFile()">[R] RUN</button>
+            <button class="btn btn-sm" onclick="formatCode()">[F] FORMAT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-compiler" class="tab-content">
+      <div class="tab-header"><h2>Compiler</h2><div class="tab-actions"><button class="btn btn-sm" onclick="detectAndCompile()">[&Xi;] BUILD</button></div></div>
+      <div class="compiler-area">
+        <div class="compiler-input"><label style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px">Target:</label><input type="text" id="compilePath" placeholder="/path/to/source"><button class="btn btn-sm" onclick="browseCompileFile()">[B] BROWSE</button></div>
+        <div class="compiler-output" id="compilerOutput"><span class="muted">[output]</span></div>
+      </div>
+    </div>
+
+    <div id="tab-network" class="tab-content">
+      <div class="tab-header"><h2>Network Diagnostics</h2></div>
+      <div class="network-grid">
+        <div class="card"><h4>ICMP Echo</h4><div class="net-input"><input type="text" id="pingHost" value="8.8.8.8"><button class="btn btn-sm" onclick="runPing()">[&rarr;]</button></div><pre id="pingResult" class="net-result"></pre></div>
+        <div class="card"><h4>DNS Resolution</h4><div class="net-input"><input type="text" id="dnsDomain" value="google.com"><button class="btn btn-sm" onclick="runDNS()">[&rarr;]</button></div><pre id="dnsResult" class="net-result"></pre></div>
+        <div class="card"><h4>Port Scan</h4><div class="net-input"><input type="text" id="scanHost" value="127.0.0.1"><button class="btn btn-sm" onclick="runPortScan()">[&rarr;]</button></div><pre id="scanResult" class="net-result"></pre></div>
+        <div class="card"><h4>Firewall</h4><div class="net-input"><button class="btn btn-sm" onclick="checkFirewall()">[&rarr;]</button></div><pre id="fwResult" class="net-result"></pre></div>
+      </div>
+    </div>
+
+    <div id="tab-forensics" class="tab-content">
+      <div class="tab-header"><h2>Digital Forensics</h2></div>
+      <div class="forensics-grid">
+        <div class="card"><h4>File Hash</h4><input type="text" id="hashPath" placeholder="/path/to/file"><button class="btn btn-sm" onclick="computeHash()">[&rarr;]</button><pre id="hashResult" class="net-result"></pre></div>
+        <div class="card"><h4>Strings</h4><input type="text" id="stringsPath" placeholder="/path/to/file"><button class="btn btn-sm" onclick="runStrings()">[&rarr;]</button><pre id="stringsResult" class="net-result"></pre></div>
+        <div class="card"><h4>Hex Dump</h4><input type="text" id="hexPath" placeholder="/path/to/file"><button class="btn btn-sm" onclick="runHexDump()">[&rarr;]</button><pre id="hexResult" class="net-result"></pre></div>
+      </div>
+    </div>
+
+    <div id="tab-reverse" class="tab-content">
+      <div class="tab-header"><h2>Reverse Engineering</h2></div>
+      <div class="reverse-grid">
+        <div class="card"><h4>Binary Analysis</h4><input type="text" id="rePath" placeholder="/path/to/binary"><button class="btn btn-sm" onclick="getBinaryInfo()">[&rarr;]</button><pre id="reResult" class="net-result"></pre></div>
+        <div class="card"><h4>Disassembly</h4><input type="text" id="disasmPath" placeholder="/path/to/binary"><button class="btn btn-sm" onclick="disassembleBin()">[&rarr;]</button><pre id="disasmResult" class="net-result"></pre></div>
+      </div>
+    </div>
+
+    <div id="tab-malware" class="tab-content">
+      <div class="tab-header"><h2>Malware Analysis</h2></div>
+      <div class="malware-grid">
+        <div class="card"><h4>Static Analysis</h4><input type="text" id="malPath" placeholder="/path/to/sample"><button class="btn btn-sm" onclick="runMalwareStatic()">[&rarr;]</button><pre id="malResult" class="net-result"></pre></div>
+        <div class="card"><h4>YARA Generation</h4><input type="text" id="yaraPath" placeholder="/path/to/sample"><button class="btn btn-sm" onclick="generateYara()">[&rarr;]</button><pre id="yaraResult" class="net-result"></pre></div>
+        <div class="card"><h4>IOC Extraction</h4><input type="text" id="iocPath" placeholder="/path/to/sample"><button class="btn btn-sm" onclick="extractIOC()">[&rarr;]</button><pre id="iocResult" class="net-result"></pre></div>
+      </div>
+    </div>
+
+    <div id="tab-plugins" class="tab-content">
+      <div class="tab-header"><h2>Plugins</h2><div class="tab-actions"><button class="btn btn-sm" onclick="discoverPlugins()">[D] DISCOVER</button></div></div>
+      <div id="pluginList"><p class="muted">[!] No plugins loaded</p></div>
+    </div>
+
+    <div id="tab-extensions" class="tab-content">
+      <div class="tab-header"><h2>Extensions</h2><div class="tab-actions"><button class="btn btn-sm" onclick="loadExtensions()">[R] REFRESH</button></div></div>
+      <div id="extensionList"><p class="muted">[!] Loading...</p></div>
+    </div>
+
+    <div id="tab-memory" class="tab-content">
+      <div class="tab-header"><h2>Memory</h2><div class="tab-actions"><input type="text" id="memSearch" placeholder="search..." style="width:150px" onkeydown="if(event.key==='Enter')searchMemory()"><button class="btn btn-sm" onclick="searchMemory()">[S] SEARCH</button></div></div>
+      <div id="memoryList"><p class="muted">[!] Loading...</p></div>
+    </div>
+
+    <div id="tab-settings" class="tab-content">
+      <div class="tab-header"><h2>Configuration</h2></div>
+      <div class="settings-form">
+        <div class="setting-group"><label>Gemini API Key</label><div class="api-key-input"><input type="password" id="apiKey" placeholder="Enter API key"><button class="btn btn-sm" onclick="toggleApiKeyVisibility()">[S] SHOW</button></div></div>
+        <div class="setting-group"><label>Temperature</label><div style="display:flex;align-items:center;gap:8px"><input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7" oninput="document.getElementById('tempVal').textContent=this.value"><span id="tempVal" class="muted">0.7</span></div></div>
+        <div class="setting-group"><label>Max Tokens</label><input type="number" id="maxTokens" value="8192" min="256" max="65536"></div>
+        <div class="setting-group"><label>Default Shell</label><input type="text" id="defaultShell" value="/bin/bash"></div>
+        <div class="setting-group"><label>Workspace Directory</label><input type="text" id="workspaceDir" value="~/KaliMind"></div>
+        <div class="setting-group checkbox"><label><input type="checkbox" id="streamToggle" checked> Enable Streaming</label></div>
+        <div class="setting-group checkbox"><label><input type="checkbox" id="sandboxToggle" checked> Sandbox Risky Commands</label></div>
+        <div class="setting-group checkbox"><label><input type="checkbox" id="confirmToggle" checked> Require Confirmation</label></div>
+        <div class="setting-group checkbox"><label><input type="checkbox" id="auditToggle" checked> Audit Logging</label></div>
+        <button class="btn btn-primary" onclick="saveSettings()">[S] SAVE &amp; VERIFY</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header"><h3 id="modalTitle">Dialog</h3><span class="modal-close" onclick="closeModal()">&times;</span></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

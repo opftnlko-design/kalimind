@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.virtualenvs/
+
+# Environment
+.env
+*.key
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.o
+*.exe
+*.wasm
+
+# Logs
+*.log
+*.jsonl
+
+# Config
+config.json
+.secrets.enc
+
+# Cache
+.cache/
+builds/
+embeddings/
